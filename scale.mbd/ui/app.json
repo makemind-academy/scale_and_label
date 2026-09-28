@@ -1,0 +1,75 @@
+{
+  "type": "application",
+  "title": "Counter Scale",
+  "version": "1.0.0",
+  "initialRoute": "/scale",
+  "routes": {
+    "/scale": "ui://pages/scale",
+    "/ledger": "ui://pages/ledger"
+  },
+  "theme": {
+    "mode": "light",
+    "color": {
+      "primary": "#7c3f12",
+      "onPrimary": "#ffffff",
+      "primaryContainer": "#f3e4d6",
+      "onPrimaryContainer": "#3a1c05",
+      "surface": "#ffffff",
+      "onSurface": "#1c1512",
+      "surfaceContainerHighest": "#f6f3f0",
+      "onSurfaceVariant": "#8b8079",
+      "outline": "#e9e1db",
+      "outlineVariant": "#e9e1db",
+      "error": "#b3261e",
+      "onError": "#ffffff",
+      "warning": "#a4620a",
+      "onWarning": "#ffffff",
+      "inverseSurface": "#1c1512",
+      "inverseOnSurface": "#ffffff"
+    },
+    "spacing": {
+      "xxs": 2,
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "2xl": 48
+    },
+    "shape": {
+      "none": 0,
+      "extraSmall": 4,
+      "small": 8,
+      "medium": 12,
+      "large": 16,
+      "extraLarge": 28,
+      "full": 999
+    },
+    "fonts": {
+      "JetBrainsMono": {
+        "source": "asset",
+        "family": "JetBrainsMono"
+      }
+    }
+  },
+  "state": {
+    "initial": {
+      "product": "",
+      "per100g": "",
+      "grams": "",
+      "exact": "",
+      "label": "",
+      "roundedBy": "",
+      "rows": [],
+      "count": 0,
+      "total": "",
+      "scaleRule": "",
+      "notice": ""
+    }
+  },
+  "onInit": {
+    "type": "tool",
+    "tool": "scale.state",
+    "params": {}
+  }
+}

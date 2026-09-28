@@ -1,0 +1,321 @@
+{
+  "type": "page",
+  "metadata": {
+    "title": "Today"
+  },
+  "onInit": {
+    "type": "tool",
+    "tool": "scale.day",
+    "params": {}
+  },
+  "state": {
+    "initial": {
+      "product": "",
+      "per100g": "",
+      "grams": "",
+      "exact": "",
+      "label": "",
+      "roundedBy": "",
+      "rows": [],
+      "count": 0,
+      "total": "",
+      "scaleRule": "",
+      "notice": ""
+    }
+  },
+  "content": {
+    "type": "container",
+    "decoration": {
+      "color": "{{theme.color.surfaceContainerHighest}}"
+    },
+    "child": {
+      "type": "linear",
+      "direction": "vertical",
+      "children": [
+        {
+          "type": "container",
+          "padding": {
+            "left": 22,
+            "right": 22,
+            "top": 20,
+            "bottom": 16
+          },
+          "decoration": {
+            "color": "{{theme.color.surface}}",
+            "border": {
+              "bottom": true,
+              "color": "{{theme.color.outline}}",
+              "width": 1
+            }
+          },
+          "child": {
+            "type": "linear",
+            "direction": "horizontal",
+            "crossAxisAlignment": "center",
+            "children": [
+              {
+                "type": "linear",
+                "direction": "vertical",
+                "children": [
+                  {
+                    "type": "text",
+                    "content": "DELI COUNTER · SCALE 1",
+                    "style": {
+                      "fontSize": 12,
+                      "color": "{{theme.color.onSurfaceVariant}}",
+                      "letterSpacing": 2.0
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "content": "Today's labels",
+                    "style": {
+                      "fontSize": 21,
+                      "color": "{{theme.color.onSurface}}",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "spacer"
+              },
+              {
+                "type": "linear",
+                "direction": "vertical",
+                "children": [
+                  {
+                    "type": "text",
+                    "content": "TAKINGS",
+                    "style": {
+                      "fontSize": 11,
+                      "color": "{{theme.color.onSurfaceVariant}}",
+                      "letterSpacing": 1.6
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "content": "{{total}}",
+                    "style": {
+                      "fontSize": 26,
+                      "color": "{{theme.color.onSurface}}",
+                      "fontFamily": "JetBrainsMono"
+                    }
+                  }
+                ],
+                "gap": 4,
+                "crossAxisAlignment": "end"
+              }
+            ]
+          }
+        },
+        {
+          "type": "container",
+          "padding": {
+            "left": 24,
+            "right": 24,
+            "top": 10,
+            "bottom": 4
+          },
+          "child": {
+            "type": "linear",
+            "direction": "horizontal",
+            "crossAxisAlignment": "center",
+            "children": [
+              {
+                "type": "button",
+                "label": "← Scale",
+                "variant": "outlined",
+                "onTap": {
+                  "type": "navigation",
+                  "action": "pop"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "expanded",
+          "child": {
+            "type": "container",
+            "padding": {
+              "left": 22,
+              "right": 22,
+              "top": 16,
+              "bottom": 8
+            },
+            "child": {
+              "type": "container",
+              "padding": {
+                "all": 18
+              },
+              "decoration": {
+                "color": "{{theme.color.surface}}",
+                "borderRadius": 14,
+                "border": {
+                  "color": "{{theme.color.outline}}",
+                  "width": 1
+                }
+              },
+              "child": {
+                "type": "list",
+                "items": "{{rows}}",
+                "shrinkWrap": true,
+                "itemSpacing": 10,
+                "emptyMessage": "No labels printed yet",
+                "itemTemplate": {
+                  "type": "linear",
+                  "direction": "horizontal",
+                  "crossAxisAlignment": "center",
+                  "children": [
+                    {
+                      "type": "expanded",
+                      "child": {
+                        "type": "text",
+                        "content": "{{item.name}}",
+                        "style": {
+                          "fontSize": 16,
+                          "color": "{{theme.color.onSurface}}"
+                        }
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "width": 0
+                    },
+                    {
+                      "type": "container",
+                      "width": 80,
+                      "child": {
+                        "type": "text",
+                        "content": "{{item.grams}}",
+                        "textAlign": "end",
+                        "maxLines": 1,
+                        "style": {
+                          "fontSize": 14,
+                          "color": "{{theme.color.onSurfaceVariant}}",
+                          "textAlign": "end",
+                          "fontFamily": "JetBrainsMono"
+                        }
+                      },
+                      "alignment": "centerEnd"
+                    },
+                    {
+                      "type": "box",
+                      "width": 0
+                    },
+                    {
+                      "type": "container",
+                      "width": 90,
+                      "child": {
+                        "type": "text",
+                        "content": "{{item.price}}",
+                        "textAlign": "end",
+                        "maxLines": 1,
+                        "style": {
+                          "fontSize": 15,
+                          "color": "{{theme.color.onSurface}}",
+                          "textAlign": "end",
+                          "fontFamily": "JetBrainsMono"
+                        }
+                      },
+                      "alignment": "centerEnd"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "container",
+          "padding": {
+            "left": 22,
+            "right": 22,
+            "top": 0,
+            "bottom": 8
+          },
+          "child": {
+            "type": "container",
+            "padding": {
+              "all": 18
+            },
+            "decoration": {
+              "color": "{{theme.color.surface}}",
+              "borderRadius": 14,
+              "border": {
+                "color": "{{theme.color.outline}}",
+                "width": 1
+              }
+            },
+            "child": {
+              "type": "linear",
+              "direction": "horizontal",
+              "crossAxisAlignment": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "content": "LABELS PRINTED",
+                  "style": {
+                    "fontSize": 11,
+                    "color": "{{theme.color.onSurfaceVariant}}",
+                    "letterSpacing": 1.6
+                  }
+                },
+                {
+                  "type": "spacer"
+                },
+                {
+                  "type": "text",
+                  "content": "{{count}}",
+                  "style": {
+                    "fontSize": 20,
+                    "color": "{{theme.color.onSurface}}",
+                    "fontFamily": "JetBrainsMono"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "container",
+          "padding": {
+            "left": 22,
+            "right": 22,
+            "top": 4,
+            "bottom": 18
+          },
+          "child": {
+            "type": "linear",
+            "direction": "horizontal",
+            "crossAxisAlignment": "center",
+            "children": [
+              {
+                "type": "text",
+                "content": "{{scaleRule}}",
+                "style": {
+                  "fontSize": 13,
+                  "color": "{{theme.color.onSurfaceVariant}}"
+                }
+              },
+              {
+                "type": "spacer"
+              },
+              {
+                "type": "text",
+                "content": "{{notice}}",
+                "style": {
+                  "fontSize": 13,
+                  "color": "{{theme.color.primary}}"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "crossAxisAlignment": "stretch"
+    }
+  }
+}

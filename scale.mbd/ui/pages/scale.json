@@ -24,353 +24,31 @@
     }
   },
   "content": {
-    "type": "container",
-    "decoration": {
-      "color": "{{theme.color.surfaceContainerHighest}}"
+    "type": "mediaQuery",
+    "condition": {
+      "minWidth": 600
     },
-    "child": {
-      "type": "linear",
-      "direction": "vertical",
-      "children": [
-        {
-          "type": "container",
-          "padding": {
-            "left": 22,
-            "right": 22,
-            "top": 20,
-            "bottom": 16
-          },
-          "decoration": {
-            "color": "{{theme.color.surface}}",
-            "border": {
-              "bottom": true,
-              "color": "{{theme.color.outline}}",
-              "width": 1
-            }
-          },
-          "child": {
-            "type": "linear",
-            "direction": "horizontal",
-            "crossAxisAlignment": "center",
-            "children": [
-              {
-                "type": "linear",
-                "direction": "vertical",
-                "children": [
-                  {
-                    "type": "text",
-                    "content": "DELI COUNTER · SCALE 1",
-                    "style": {
-                      "fontSize": 12,
-                      "color": "{{theme.color.onSurfaceVariant}}",
-                      "letterSpacing": 2.0
-                    }
-                  },
-                  {
-                    "type": "text",
-                    "content": "{{product}}",
-                    "style": {
-                      "fontSize": 21,
-                      "color": "{{theme.color.onSurface}}",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ],
-                "gap": 4
-              },
-              {
-                "type": "spacer"
-              },
-              {
-                "type": "linear",
-                "direction": "vertical",
-                "children": [
-                  {
-                    "type": "text",
-                    "content": "PRICE",
-                    "style": {
-                      "fontSize": 11,
-                      "color": "{{theme.color.onSurfaceVariant}}",
-                      "letterSpacing": 1.6
-                    }
-                  },
-                  {
-                    "type": "text",
-                    "content": "{{per100g}}",
-                    "style": {
-                      "fontSize": 15,
-                      "color": "{{theme.color.onSurface}}",
-                      "fontFamily": "JetBrainsMono"
-                    }
-                  }
-                ],
-                "gap": 4,
-                "crossAxisAlignment": "end"
-              }
-            ]
-          }
-        },
-        {
-          "type": "container",
-          "padding": {
-            "left": 24,
-            "right": 24,
-            "top": 10,
-            "bottom": 4
-          },
-          "child": {
-            "type": "linear",
-            "direction": "horizontal",
-            "crossAxisAlignment": "center",
-            "children": [
-              {
-                "type": "button",
-                "label": "Pork belly 386 g",
-                "variant": "outlined",
-                "onTap": {
-                  "type": "tool",
-                  "tool": "scale.put",
-                  "params": {
-                    "code": "PORK",
-                    "grams": 386
-                  }
-                }
-              },
-              {
-                "type": "box",
-                "width": 10
-              },
-              {
-                "type": "button",
-                "label": "Beef brisket 212 g",
-                "variant": "outlined",
-                "onTap": {
-                  "type": "tool",
-                  "tool": "scale.put",
-                  "params": {
-                    "code": "BEEF",
-                    "grams": 212
-                  }
-                }
-              },
-              {
-                "type": "box",
-                "width": 10
-              },
-              {
-                "type": "button",
-                "label": "Greens 150 g",
-                "variant": "outlined",
-                "onTap": {
-                  "type": "tool",
-                  "tool": "scale.put",
-                  "params": {
-                    "code": "SIDE",
-                    "grams": 150
-                  }
-                }
-              },
-              {
-                "type": "box",
-                "width": 10
-              },
-              {
-                "type": "button",
-                "label": "Print label",
-                "variant": "filled",
-                "onTap": {
-                  "type": "tool",
-                  "tool": "scale.print",
-                  "params": {}
-                }
-              },
-              {
-                "type": "box",
-                "width": 10
-              },
-              {
-                "type": "button",
-                "label": "Ledger →",
-                "variant": "outlined",
-                "onTap": {
-                  "type": "navigation",
-                  "action": "push",
-                  "route": "/ledger"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "container",
-          "padding": {
-            "left": 22,
-            "right": 22,
-            "top": 16,
-            "bottom": 8
-          },
-          "child": {
+    "then": {
+      "type": "container",
+      "decoration": {
+        "color": "{{theme.color.surfaceContainerHighest}}"
+      },
+      "child": {
+        "type": "linear",
+        "direction": "vertical",
+        "children": [
+          {
             "type": "container",
             "padding": {
-              "all": 18
+              "left": 22,
+              "right": 22,
+              "top": 20,
+              "bottom": 16
             },
             "decoration": {
               "color": "{{theme.color.surface}}",
-              "borderRadius": 14,
               "border": {
-                "color": "{{theme.color.outline}}",
-                "width": 1
-              }
-            },
-            "child": {
-              "type": "linear",
-              "direction": "vertical",
-              "children": [
-                {
-                  "type": "linear",
-                  "direction": "horizontal",
-                  "crossAxisAlignment": "center",
-                  "children": [
-                    {
-                      "type": "linear",
-                      "direction": "vertical",
-                      "children": [
-                        {
-                          "type": "text",
-                          "content": "ON THE PAN",
-                          "style": {
-                            "fontSize": 11,
-                            "color": "{{theme.color.onSurfaceVariant}}",
-                            "letterSpacing": 1.6
-                          }
-                        },
-                        {
-                          "type": "text",
-                          "content": "{{grams}}",
-                          "style": {
-                            "fontSize": 44,
-                            "color": "{{theme.color.onSurface}}",
-                            "fontWeight": "bold",
-                            "fontFamily": "JetBrainsMono"
-                          }
-                        }
-                      ],
-                      "gap": 4
-                    },
-                    {
-                      "type": "spacer"
-                    },
-                    {
-                      "type": "linear",
-                      "direction": "vertical",
-                      "children": [
-                        {
-                          "type": "text",
-                          "content": "LABEL",
-                          "style": {
-                            "fontSize": 11,
-                            "color": "{{theme.color.onSurfaceVariant}}",
-                            "letterSpacing": 1.6
-                          }
-                        },
-                        {
-                          "type": "text",
-                          "content": "{{label}}",
-                          "style": {
-                            "fontSize": 34,
-                            "color": "{{theme.color.primary}}",
-                            "fontFamily": "JetBrainsMono"
-                          }
-                        }
-                      ],
-                      "gap": 4,
-                      "crossAxisAlignment": "end"
-                    }
-                  ]
-                },
-                {
-                  "type": "divider",
-                  "color": "{{theme.color.outline}}"
-                },
-                {
-                  "type": "linear",
-                  "direction": "horizontal",
-                  "crossAxisAlignment": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "content": "Exact",
-                      "style": {
-                        "fontSize": 13,
-                        "color": "{{theme.color.onSurfaceVariant}}"
-                      }
-                    },
-                    {
-                      "type": "spacer"
-                    },
-                    {
-                      "type": "text",
-                      "content": "${{exact}}",
-                      "style": {
-                        "fontSize": 14,
-                        "color": "{{theme.color.onSurfaceVariant}}",
-                        "fontFamily": "JetBrainsMono"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "linear",
-                  "direction": "horizontal",
-                  "crossAxisAlignment": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "content": "Rounded by",
-                      "style": {
-                        "fontSize": 13,
-                        "color": "{{theme.color.onSurfaceVariant}}"
-                      }
-                    },
-                    {
-                      "type": "spacer"
-                    },
-                    {
-                      "type": "text",
-                      "content": "{{roundedBy}}",
-                      "style": {
-                        "fontSize": 14,
-                        "color": "{{theme.color.warning}}",
-                        "fontFamily": "JetBrainsMono"
-                      }
-                    }
-                  ]
-                }
-              ],
-              "gap": 12
-            }
-          }
-        },
-        {
-          "type": "spacer"
-        },
-        {
-          "type": "container",
-          "padding": {
-            "left": 22,
-            "right": 22,
-            "top": 0,
-            "bottom": 8
-          },
-          "child": {
-            "type": "container",
-            "padding": {
-              "all": 18
-            },
-            "decoration": {
-              "color": "{{theme.color.surface}}",
-              "borderRadius": 14,
-              "border": {
+                "bottom": true,
                 "color": "{{theme.color.outline}}",
                 "width": 1
               }
@@ -381,12 +59,394 @@
               "crossAxisAlignment": "center",
               "children": [
                 {
+                  "type": "linear",
+                  "direction": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "DELI COUNTER · SCALE 1",
+                      "style": {
+                        "fontSize": 12,
+                        "color": "{{theme.color.onSurfaceVariant}}",
+                        "letterSpacing": 2.0
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "content": "{{product}}",
+                      "style": {
+                        "fontSize": 21,
+                        "color": "{{theme.color.onSurface}}",
+                        "fontWeight": "bold"
+                      }
+                    }
+                  ],
+                  "gap": 4
+                },
+                {
+                  "type": "spacer"
+                },
+                {
+                  "type": "linear",
+                  "direction": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "PRICE",
+                      "style": {
+                        "fontSize": 11,
+                        "color": "{{theme.color.onSurfaceVariant}}",
+                        "letterSpacing": 1.6
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "content": "{{per100g}}",
+                      "style": {
+                        "fontSize": 15,
+                        "color": "{{theme.color.onSurface}}",
+                        "fontFamily": "JetBrainsMono"
+                      }
+                    }
+                  ],
+                  "gap": 4,
+                  "crossAxisAlignment": "end"
+                }
+              ]
+            }
+          },
+          {
+            "type": "container",
+            "padding": {
+              "left": 24,
+              "right": 24,
+              "top": 10,
+              "bottom": 4
+            },
+            "child": {
+              "type": "linear",
+              "direction": "horizontal",
+              "crossAxisAlignment": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "label": "Pork belly 386 g",
+                  "variant": "outlined",
+                  "onTap": {
+                    "type": "tool",
+                    "tool": "scale.put",
+                    "params": {
+                      "code": "PORK",
+                      "grams": 386
+                    }
+                  }
+                },
+                {
+                  "type": "box",
+                  "width": 10
+                },
+                {
+                  "type": "button",
+                  "label": "Beef brisket 212 g",
+                  "variant": "outlined",
+                  "onTap": {
+                    "type": "tool",
+                    "tool": "scale.put",
+                    "params": {
+                      "code": "BEEF",
+                      "grams": 212
+                    }
+                  }
+                },
+                {
+                  "type": "box",
+                  "width": 10
+                },
+                {
+                  "type": "button",
+                  "label": "Greens 150 g",
+                  "variant": "outlined",
+                  "onTap": {
+                    "type": "tool",
+                    "tool": "scale.put",
+                    "params": {
+                      "code": "SIDE",
+                      "grams": 150
+                    }
+                  }
+                },
+                {
+                  "type": "box",
+                  "width": 10
+                },
+                {
+                  "type": "button",
+                  "label": "Print label",
+                  "variant": "filled",
+                  "onTap": {
+                    "type": "tool",
+                    "tool": "scale.print",
+                    "params": {}
+                  }
+                },
+                {
+                  "type": "box",
+                  "width": 10
+                },
+                {
+                  "type": "button",
+                  "label": "Ledger →",
+                  "variant": "outlined",
+                  "onTap": {
+                    "type": "navigation",
+                    "action": "push",
+                    "route": "/ledger"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "container",
+            "padding": {
+              "left": 22,
+              "right": 22,
+              "top": 16,
+              "bottom": 8
+            },
+            "child": {
+              "type": "container",
+              "padding": {
+                "all": 18
+              },
+              "decoration": {
+                "color": "{{theme.color.surface}}",
+                "borderRadius": 14,
+                "border": {
+                  "color": "{{theme.color.outline}}",
+                  "width": 1
+                }
+              },
+              "child": {
+                "type": "linear",
+                "direction": "vertical",
+                "children": [
+                  {
+                    "type": "linear",
+                    "direction": "horizontal",
+                    "crossAxisAlignment": "center",
+                    "children": [
+                      {
+                        "type": "linear",
+                        "direction": "vertical",
+                        "children": [
+                          {
+                            "type": "text",
+                            "content": "ON THE PAN",
+                            "style": {
+                              "fontSize": 11,
+                              "color": "{{theme.color.onSurfaceVariant}}",
+                              "letterSpacing": 1.6
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "content": "{{grams}}",
+                            "style": {
+                              "fontSize": 44,
+                              "color": "{{theme.color.onSurface}}",
+                              "fontWeight": "bold",
+                              "fontFamily": "JetBrainsMono"
+                            }
+                          }
+                        ],
+                        "gap": 4
+                      },
+                      {
+                        "type": "spacer"
+                      },
+                      {
+                        "type": "linear",
+                        "direction": "vertical",
+                        "children": [
+                          {
+                            "type": "text",
+                            "content": "LABEL",
+                            "style": {
+                              "fontSize": 11,
+                              "color": "{{theme.color.onSurfaceVariant}}",
+                              "letterSpacing": 1.6
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "content": "{{label}}",
+                            "style": {
+                              "fontSize": 34,
+                              "color": "{{theme.color.primary}}",
+                              "fontFamily": "JetBrainsMono"
+                            }
+                          }
+                        ],
+                        "gap": 4,
+                        "crossAxisAlignment": "end"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "divider",
+                    "color": "{{theme.color.outline}}"
+                  },
+                  {
+                    "type": "linear",
+                    "direction": "horizontal",
+                    "crossAxisAlignment": "center",
+                    "children": [
+                      {
+                        "type": "text",
+                        "content": "Exact",
+                        "style": {
+                          "fontSize": 13,
+                          "color": "{{theme.color.onSurfaceVariant}}"
+                        }
+                      },
+                      {
+                        "type": "spacer"
+                      },
+                      {
+                        "type": "text",
+                        "content": "${{exact}}",
+                        "style": {
+                          "fontSize": 14,
+                          "color": "{{theme.color.onSurfaceVariant}}",
+                          "fontFamily": "JetBrainsMono"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "linear",
+                    "direction": "horizontal",
+                    "crossAxisAlignment": "center",
+                    "children": [
+                      {
+                        "type": "text",
+                        "content": "Rounded by",
+                        "style": {
+                          "fontSize": 13,
+                          "color": "{{theme.color.onSurfaceVariant}}"
+                        }
+                      },
+                      {
+                        "type": "spacer"
+                      },
+                      {
+                        "type": "text",
+                        "content": "{{roundedBy}}",
+                        "style": {
+                          "fontSize": 14,
+                          "color": "{{theme.color.warning}}",
+                          "fontFamily": "JetBrainsMono"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "gap": 12
+              }
+            }
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "container",
+            "padding": {
+              "left": 22,
+              "right": 22,
+              "top": 0,
+              "bottom": 8
+            },
+            "child": {
+              "type": "container",
+              "padding": {
+                "all": 18
+              },
+              "decoration": {
+                "color": "{{theme.color.surface}}",
+                "borderRadius": 14,
+                "border": {
+                  "color": "{{theme.color.outline}}",
+                  "width": 1
+                }
+              },
+              "child": {
+                "type": "linear",
+                "direction": "horizontal",
+                "crossAxisAlignment": "center",
+                "children": [
+                  {
+                    "type": "text",
+                    "content": "PRINTED TODAY",
+                    "style": {
+                      "fontSize": 11,
+                      "color": "{{theme.color.onSurfaceVariant}}",
+                      "letterSpacing": 1.6
+                    }
+                  },
+                  {
+                    "type": "spacer"
+                  },
+                  {
+                    "type": "text",
+                    "content": "{{count}} labels",
+                    "style": {
+                      "fontSize": 14,
+                      "color": "{{theme.color.onSurfaceVariant}}",
+                      "fontFamily": "JetBrainsMono"
+                    }
+                  },
+                  {
+                    "type": "container",
+                    "padding": {
+                      "left": 20,
+                      "right": 0,
+                      "top": 0,
+                      "bottom": 0
+                    },
+                    "child": {
+                      "type": "text",
+                      "content": "{{total}}",
+                      "style": {
+                        "fontSize": 20,
+                        "color": "{{theme.color.onSurface}}",
+                        "fontFamily": "JetBrainsMono"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "container",
+            "padding": {
+              "left": 22,
+              "right": 22,
+              "top": 4,
+              "bottom": 18
+            },
+            "child": {
+              "type": "linear",
+              "direction": "horizontal",
+              "crossAxisAlignment": "center",
+              "children": [
+                {
                   "type": "text",
-                  "content": "PRINTED TODAY",
+                  "content": "{{scaleRule}}",
                   "style": {
-                    "fontSize": 11,
-                    "color": "{{theme.color.onSurfaceVariant}}",
-                    "letterSpacing": 1.6
+                    "fontSize": 13,
+                    "color": "{{theme.color.onSurfaceVariant}}"
                   }
                 },
                 {
@@ -394,72 +454,460 @@
                 },
                 {
                   "type": "text",
-                  "content": "{{count}} labels",
+                  "content": "{{notice}}",
                   "style": {
-                    "fontSize": 14,
-                    "color": "{{theme.color.onSurfaceVariant}}",
-                    "fontFamily": "JetBrainsMono"
-                  }
-                },
-                {
-                  "type": "container",
-                  "padding": {
-                    "left": 20,
-                    "right": 0,
-                    "top": 0,
-                    "bottom": 0
-                  },
-                  "child": {
-                    "type": "text",
-                    "content": "{{total}}",
-                    "style": {
-                      "fontSize": 20,
-                      "color": "{{theme.color.onSurface}}",
-                      "fontFamily": "JetBrainsMono"
-                    }
+                    "fontSize": 13,
+                    "color": "{{theme.color.primary}}"
                   }
                 }
               ]
             }
           }
-        },
-        {
-          "type": "container",
-          "padding": {
-            "left": 22,
-            "right": 22,
-            "top": 4,
-            "bottom": 18
-          },
-          "child": {
-            "type": "linear",
-            "direction": "horizontal",
-            "crossAxisAlignment": "center",
-            "children": [
-              {
-                "type": "text",
-                "content": "{{scaleRule}}",
-                "style": {
-                  "fontSize": 13,
-                  "color": "{{theme.color.onSurfaceVariant}}"
-                }
-              },
-              {
-                "type": "spacer"
-              },
-              {
-                "type": "text",
-                "content": "{{notice}}",
-                "style": {
-                  "fontSize": 13,
-                  "color": "{{theme.color.primary}}"
-                }
+        ],
+        "crossAxisAlignment": "stretch"
+      }
+    },
+    "else": {
+      "type": "container",
+      "decoration": {
+        "color": "{{theme.color.surfaceContainerHighest}}"
+      },
+      "child": {
+        "type": "linear",
+        "direction": "vertical",
+        "crossAxisAlignment": "stretch",
+        "children": [
+          {
+            "type": "container",
+            "padding": {
+              "left": 22,
+              "right": 22,
+              "top": 20,
+              "bottom": 16
+            },
+            "decoration": {
+              "color": "{{theme.color.surface}}",
+              "border": {
+                "bottom": true,
+                "color": "{{theme.color.outline}}",
+                "width": 1
               }
-            ]
+            },
+            "child": {
+              "type": "linear",
+              "direction": "horizontal",
+              "crossAxisAlignment": "center",
+              "children": [
+                {
+                  "type": "expanded",
+                  "child": {
+                    "type": "linear",
+                    "direction": "vertical",
+                    "children": [
+                      {
+                        "type": "text",
+                        "content": "DELI COUNTER · SCALE 1",
+                        "style": {
+                          "fontSize": 12,
+                          "color": "{{theme.color.onSurfaceVariant}}",
+                          "letterSpacing": 2.0
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "content": "{{product}}",
+                        "style": {
+                          "fontSize": 21,
+                          "color": "{{theme.color.onSurface}}",
+                          "fontWeight": "bold"
+                        }
+                      }
+                    ],
+                    "gap": 4
+                  }
+                },
+                {
+                  "type": "box",
+                  "width": 8
+                },
+                {
+                  "type": "linear",
+                  "direction": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "PRICE",
+                      "style": {
+                        "fontSize": 11,
+                        "color": "{{theme.color.onSurfaceVariant}}",
+                        "letterSpacing": 1.6
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "content": "{{per100g}}",
+                      "style": {
+                        "fontSize": 15,
+                        "color": "{{theme.color.onSurface}}",
+                        "fontFamily": "JetBrainsMono"
+                      }
+                    }
+                  ],
+                  "gap": 4,
+                  "crossAxisAlignment": "end"
+                }
+              ]
+            }
+          },
+          {
+            "type": "expanded",
+            "child": {
+              "type": "scrollView",
+              "children": [
+                {
+                  "type": "linear",
+                  "direction": "vertical",
+                  "crossAxisAlignment": "stretch",
+                  "children": [
+                    {
+                      "type": "container",
+                      "padding": {
+                        "left": 24,
+                        "right": 24,
+                        "top": 10,
+                        "bottom": 4
+                      },
+                      "child": {
+                        "type": "wrap",
+                        "spacing": 8,
+                        "runSpacing": 8,
+                        "children": [
+                          {
+                            "type": "button",
+                            "label": "Pork belly 386 g",
+                            "variant": "outlined",
+                            "onTap": {
+                              "type": "tool",
+                              "tool": "scale.put",
+                              "params": {
+                                "code": "PORK",
+                                "grams": 386
+                              }
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "label": "Beef brisket 212 g",
+                            "variant": "outlined",
+                            "onTap": {
+                              "type": "tool",
+                              "tool": "scale.put",
+                              "params": {
+                                "code": "BEEF",
+                                "grams": 212
+                              }
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "label": "Greens 150 g",
+                            "variant": "outlined",
+                            "onTap": {
+                              "type": "tool",
+                              "tool": "scale.put",
+                              "params": {
+                                "code": "SIDE",
+                                "grams": 150
+                              }
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "label": "Print label",
+                            "variant": "filled",
+                            "onTap": {
+                              "type": "tool",
+                              "tool": "scale.print",
+                              "params": {}
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "label": "Ledger →",
+                            "variant": "outlined",
+                            "onTap": {
+                              "type": "navigation",
+                              "action": "push",
+                              "route": "/ledger"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "container",
+                      "padding": {
+                        "left": 22,
+                        "right": 22,
+                        "top": 16,
+                        "bottom": 8
+                      },
+                      "child": {
+                        "type": "container",
+                        "padding": {
+                          "all": 18
+                        },
+                        "decoration": {
+                          "color": "{{theme.color.surface}}",
+                          "borderRadius": 14,
+                          "border": {
+                            "color": "{{theme.color.outline}}",
+                            "width": 1
+                          }
+                        },
+                        "child": {
+                          "type": "linear",
+                          "direction": "vertical",
+                          "children": [
+                            {
+                              "type": "linear",
+                              "direction": "horizontal",
+                              "crossAxisAlignment": "center",
+                              "children": [
+                                {
+                                  "type": "expanded",
+                                  "child": {
+                                    "type": "linear",
+                                    "direction": "vertical",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "content": "ON THE PAN",
+                                        "style": {
+                                          "fontSize": 11,
+                                          "color": "{{theme.color.onSurfaceVariant}}",
+                                          "letterSpacing": 1.6
+                                        }
+                                      },
+                                      {
+                                        "type": "text",
+                                        "content": "{{grams}}",
+                                        "style": {
+                                          "fontSize": 44,
+                                          "color": "{{theme.color.onSurface}}",
+                                          "fontWeight": "bold",
+                                          "fontFamily": "JetBrainsMono"
+                                        }
+                                      }
+                                    ],
+                                    "gap": 4
+                                  }
+                                },
+                                {
+                                  "type": "box",
+                                  "width": 8
+                                },
+                                {
+                                  "type": "linear",
+                                  "direction": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "content": "LABEL",
+                                      "style": {
+                                        "fontSize": 11,
+                                        "color": "{{theme.color.onSurfaceVariant}}",
+                                        "letterSpacing": 1.6
+                                      }
+                                    },
+                                    {
+                                      "type": "text",
+                                      "content": "{{label}}",
+                                      "style": {
+                                        "fontSize": 34,
+                                        "color": "{{theme.color.primary}}",
+                                        "fontFamily": "JetBrainsMono"
+                                      }
+                                    }
+                                  ],
+                                  "gap": 4,
+                                  "crossAxisAlignment": "end"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "divider",
+                              "color": "{{theme.color.outline}}"
+                            },
+                            {
+                              "type": "linear",
+                              "direction": "vertical",
+                              "crossAxisAlignment": "start",
+                              "spacing": 6,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "content": "Exact",
+                                  "style": {
+                                    "fontSize": 13,
+                                    "color": "{{theme.color.onSurfaceVariant}}"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "content": "${{exact}}",
+                                  "style": {
+                                    "fontSize": 14,
+                                    "color": "{{theme.color.onSurfaceVariant}}",
+                                    "fontFamily": "JetBrainsMono"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "linear",
+                              "direction": "vertical",
+                              "crossAxisAlignment": "start",
+                              "spacing": 6,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "content": "Rounded by",
+                                  "style": {
+                                    "fontSize": 13,
+                                    "color": "{{theme.color.onSurfaceVariant}}"
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "content": "{{roundedBy}}",
+                                  "style": {
+                                    "fontSize": 14,
+                                    "color": "{{theme.color.warning}}",
+                                    "fontFamily": "JetBrainsMono"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "gap": 12
+                        }
+                      }
+                    },
+                    {
+                      "type": "container",
+                      "padding": {
+                        "left": 22,
+                        "right": 22,
+                        "top": 0,
+                        "bottom": 8
+                      },
+                      "child": {
+                        "type": "container",
+                        "padding": {
+                          "all": 18
+                        },
+                        "decoration": {
+                          "color": "{{theme.color.surface}}",
+                          "borderRadius": 14,
+                          "border": {
+                            "color": "{{theme.color.outline}}",
+                            "width": 1
+                          }
+                        },
+                        "child": {
+                          "type": "linear",
+                          "direction": "vertical",
+                          "crossAxisAlignment": "start",
+                          "spacing": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "content": "PRINTED TODAY",
+                              "style": {
+                                "fontSize": 11,
+                                "color": "{{theme.color.onSurfaceVariant}}",
+                                "letterSpacing": 1.6
+                              }
+                            },
+                            {
+                              "type": "wrap",
+                              "spacing": 8,
+                              "runSpacing": 6,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "content": "{{count}} labels",
+                                  "style": {
+                                    "fontSize": 14,
+                                    "color": "{{theme.color.onSurfaceVariant}}",
+                                    "fontFamily": "JetBrainsMono"
+                                  }
+                                },
+                                {
+                                  "type": "container",
+                                  "padding": {
+                                    "left": 20,
+                                    "right": 0,
+                                    "top": 0,
+                                    "bottom": 0
+                                  },
+                                  "child": {
+                                    "type": "text",
+                                    "content": "{{total}}",
+                                    "style": {
+                                      "fontSize": 20,
+                                      "color": "{{theme.color.onSurface}}",
+                                      "fontFamily": "JetBrainsMono"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "container",
+                      "padding": {
+                        "left": 22,
+                        "right": 22,
+                        "top": 4,
+                        "bottom": 18
+                      },
+                      "child": {
+                        "type": "linear",
+                        "direction": "vertical",
+                        "crossAxisAlignment": "start",
+                        "spacing": 6,
+                        "children": [
+                          {
+                            "type": "text",
+                            "content": "{{scaleRule}}",
+                            "style": {
+                              "fontSize": 13,
+                              "color": "{{theme.color.onSurfaceVariant}}"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "content": "{{notice}}",
+                            "style": {
+                              "fontSize": 13,
+                              "color": "{{theme.color.primary}}"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
           }
-        }
-      ],
-      "crossAxisAlignment": "stretch"
+        ]
+      }
     }
   }
 }

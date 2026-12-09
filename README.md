@@ -13,7 +13,7 @@ Article: [one-place-a-price-is-made](https://makemind.dev/en/field/one-place-a-p
 
 ## Open it in AppPlayer
 
-Add a server app with command `dart`, arguments `run bin/server.dart`, working directory `scale_server/`. The server serves its pages; the player draws them.
+Add a server app with command `dart`, arguments `run <absolute path>/scale_server/bin/server.dart`. The server finds its own files from where it is, so no working folder is needed. The server serves its pages; the player draws them.
 
 ## Verify
 

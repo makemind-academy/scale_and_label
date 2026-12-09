@@ -12,6 +12,7 @@ SERVER = os.path.join(HERE, "scale_server")
 CAP = os.path.join(HERE, "captures")
 
 with Server(["dart", "run", "bin/server.dart"], cwd=SERVER) as s:
+    assert s.call("scale.put", {"code": "PORK", "grams": -386})["notice"] == "refused: put something on the pan"
     printed = []
     for code, grams in (("PORK", 386), ("BEEF", 212), ("SIDE", 150)):
         s.call("scale.put", {"code": code, "grams": grams})
@@ -23,7 +24,7 @@ with Server(["dart", "run", "bin/server.dart"], cwd=SERVER) as s:
     assert src.count("round()") == 1, "rounding happens in exactly one place"
 
 ap = AppPlayer()
-ap.register_server("com.makemind.sample.scale", "Scale", cwd=SERVER)
+ap.register_server("com.makemind.sample.scale", "Scale", server_dir=SERVER)
 ap.restart()
 ap.open_server("com.makemind.sample.scale")
 ap.wait_text("ON THE PAN")

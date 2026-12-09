@@ -3,7 +3,7 @@
   "manifest": {
     "id": "com.makemind.sample.scale_and_label",
     "name": "Scale",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "schemaVersion": "1.0.0",
     "type": "application",
     "entryPoint": "ui.app",

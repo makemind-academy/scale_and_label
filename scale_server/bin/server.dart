@@ -1,5 +1,5 @@
-import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:mcp_server/mcp_server.dart';
 
@@ -19,9 +19,11 @@ import 'serve_bundle.dart';
 /// So here it is computed once. [priceFor] is the only place a price is made,
 /// and the ledger stores exactly what the label said.
 void main(List<String> args) async {
+  // Relative paths below are the server folder's, wherever the server is started from.
+  Directory.current = File.fromUri(Platform.script).parent.parent;
   const config = McpServerConfig(
     name: 'Counter Scale',
-    version: '1.0.0',
+    version: '1.0.3',
     capabilities: ServerCapabilities(
       tools: ToolsCapability(listChanged: true),
       resources: ResourcesCapability(listChanged: true),
@@ -34,7 +36,10 @@ void main(List<String> args) async {
   registerBundleUi(server, '../scale.mbd');
   final transport = McpServer.createStdioTransport().get();
   server.connect(transport);
-  await Completer<void>().future;
+  // A stdio server lives as long as its client: when the client closes
+  // the connection, the process ends with it.
+  await transport.onClose;
+  exit(0);
 }
 
 /// A product sold by weight.
@@ -112,7 +117,8 @@ class ScaleServer {
         final found = _catalogue.where((p) => p.code == code).toList();
         if (found.isEmpty) return _state(notice: 'no product $code');
         _product = found.first;
-        _grams = args['grams'] as int;
+        if (((args['grams'] as num).toInt()) <= 0) return _state(notice: 'refused: put something on the pan');
+        _grams = (args['grams'] as num).toInt();
         return _state(notice: 'on the pan: ${_product.name} $_grams g');
       },
     );

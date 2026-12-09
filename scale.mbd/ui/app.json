@@ -1,7 +1,7 @@
 {
   "type": "application",
   "title": "Counter Scale",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "initialRoute": "/scale",
   "routes": {
     "/scale": "ui://pages/scale",

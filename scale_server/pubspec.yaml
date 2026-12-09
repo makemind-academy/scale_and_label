@@ -1,13 +1,13 @@
 name: scale_server
 description: A counter scale that prints labels, and a ledger that must tie out to them.
-version: 1.0.0
+version: 1.0.3
 publish_to: 'none'
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
-  mcp_server: ^2.1.1
+  mcp_server: ^3.1.1
 
 dev_dependencies:
   lints: ^3.0.0
